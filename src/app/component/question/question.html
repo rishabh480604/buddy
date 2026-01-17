@@ -1,0 +1,69 @@
+<main class="container">
+    <div *ngIf="count<4">
+            <img class="center-img" src="/{{count}}.gif" alt="1" priority>
+        <div class="question">{{ db[count].q }}</div>
+        
+        <div class="comment">{{ db[count].comm }}</div>
+        
+        <div class="btn-group">
+          <button class="btn" (click)="rocketLaunch()">Yes</button>
+          <button class="btn" (click)="missionFail()">No</button>
+        </div>
+    </div>
+
+     <div *ngIf="count==4">
+        <!-- <div>{{count}}</div> -->
+        <img class="center-img" src="/{{count}}.gif" alt="1">
+    <div class="question">{{ db[count].q }}</div>
+    
+    <div class="comment">{{ db[count].comm }}</div>
+    
+    <div class="btn-group">
+      <div class="timer">
+        Time left: {{ countdown }}s
+      </div>
+      
+      <input
+        type="text"
+        [(ngModel)]="reply"
+        (input)="onInputChange()"
+        placeholder="Type here..."
+      />
+    </div>
+</div> 
+<div *ngIf="count>4">
+  <div class="orbit-container">
+    <!-- Center image -->
+    <img src="/center.gif" class="cen-img" alt="center">
+    <!-- Orbiting images -->
+    <div class="orbit">
+      <img *ngFor="let i of orbitItems"
+      src="/orbit.gif"
+      class="orbit-img"
+      [style.--i]="i">
+    </div>
+    <div class="comment">
+      Main kaha tha naa. You love me
+    </div>
+  </div>
+  
+  
+</div>
+<div *ngIf="count<0">
+  //sad
+  <div class="page">
+    <!-- Background GIF -->
+    <img src="bg.gif" class="bg-img" alt="background">
+    
+  
+    <!-- Foreground GIF -->
+    <img src="fg.gif" class="fg-img" alt="foreground">
+  </div>
+  
+  
+  
+  
+</div>
+    
+  </main>
+  

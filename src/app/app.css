@@ -1,0 +1,8 @@
+.main{
+    background-color: rgb(216, 166, 166);
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100wh;
+    border: 2px solid rgb(216, 166, 166);
+}
